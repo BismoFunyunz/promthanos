@@ -1,0 +1,12 @@
+# main chart tweaks ----------------------------------------------------------------------------------------------------------
+
+
+
+# dependant chart tweaks ============================================
+# disable the thanos side car on prometheus installations
+#
+kube-prometheus:
+  prometheus:
+    thanos:
+      create: false
+  

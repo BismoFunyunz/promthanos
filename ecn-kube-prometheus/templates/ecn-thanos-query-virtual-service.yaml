@@ -1,0 +1,20 @@
+{{- if and ( .Values.grafana_subchart.enabled) ( ne .Values.installation_type "prometheus-incomm-special") }} 
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  labels:
+    app.kubernetes.io/instance: {{ .Values.ecn_thanos_query_ui }}-gw-vs-configs
+  name: {{ .Values.ecn_thanos_query_ui }}-vs
+  namespace: {{ .Release.Namespace }}
+spec:
+  gateways:
+    - {{ .Values.ecn_istio_gateway }}
+  hosts:
+    - {{ .Values.ecn_thanos_query_ui }}.{{ .Values.ecn_host_domain }}
+  http:
+    - route:
+        - destination:
+            host: {{ .Values.ecn_thanos_queryfrontend_svc }}.{{ .Release.Namespace }}.svc.cluster.local
+            port:
+              number: 9090
+{{- end }}

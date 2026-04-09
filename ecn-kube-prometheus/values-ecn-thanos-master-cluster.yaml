@@ -1,0 +1,60 @@
+# main chart tweaks ----------------------------------------------------------------------------------------------------------
+
+installation_type: "thanos"
+
+# dependant charts ------------------------------------------------------------------------------------------------------------
+
+# dependant chart toggles (need all)
+
+kube_prometheus_subchart:
+  enabled: true
+thanos_subchart:
+  enabled: true
+grafana_subchart:
+  enabled: true
+
+# dependant chart tweaks
+kube-prometheus:
+  operator:
+    enabled: true
+  prometheus:
+    enabled: true
+    thanos:
+      create: true
+  alertmanager:
+    enabled: true
+  exporters:
+    node-exporter:
+      enabled: true
+    kube-state-metrics:
+      enabled: true
+  kubelet:
+    enabled: false
+  blackboxExporter:
+    enabled: false
+  kubeApiServer:
+    enabled: false
+  kubeControllerManager:
+    enabled: false
+  kubeScheduler:
+    enabled: false
+  coreDns:
+    enabled: true
+  kubeProxy:
+    enabled: false
+
+grafana:
+  datasources:
+    secretDefinition:
+      apiVersion: 1
+      datasources:
+      - name: ThanosQuery
+        type: prometheus
+        url: http://thanos-query:9090
+        access: proxy
+        isDefault: true  
+      - name: Prometheus
+        type: prometheus
+        url: http://prometheus-server:9090
+        access: proxy
+        isDefault: false        

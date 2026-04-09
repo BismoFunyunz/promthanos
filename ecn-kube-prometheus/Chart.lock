@@ -1,0 +1,9 @@
+dependencies:
+- name: kube-prometheus
+  repository: https://charts.bitnami.com/bitnami
+  version: 8.9.3
+- name: thanos
+  repository: https://charts.bitnami.com/bitnami
+  version: 12.3.1
+digest: sha256:c458ff99f289ecbd795e1e35c3979dda2543061eafa2195b7d9156a155cbcc54
+generated: "2023-05-18T21:01:43.340314442Z"

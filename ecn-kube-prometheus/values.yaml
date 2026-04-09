@@ -1,0 +1,120 @@
+kube-prometheus:
+  operator:
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/prometheus-operator
+      tag: 0.63.0-debian-11-r8
+  prometheus:
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/prometheus
+      tag: 2.42.0-debian-11-r8
+    disableCompaction: true
+    replicaCount: 2
+    thanos:
+      create: true
+      image:
+        registry: docker.maven.incomm.com
+        repository: bitnami/thanos
+        tag: 0.30.2
+      objectStorageConfig:
+        secretName: ecn-thanos-objstore-config
+        secretKey: objstore.yml
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 1
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: prometheus
+                  app.kubernetes.io/name: kube-prometheus
+              topologyKey: topology.kubernetes.io/zone
+  alertmanager:
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/alertmanager
+      tag: 0.25.0-debian-11-r24
+  blackboxExporter:
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/blackbox-exporter
+      tag: 0.23.0-debian-11-r30
+    resources:
+      limits:
+        memory: 300Mi
+      requests:
+        memory: 50Mi
+  kube-state-metrics:
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/kube-state-metrics
+      tag: 2.8.1-debian-11-r2
+  node-exporter:
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/node-exporter
+      tag: 1.5.0-debian-11-r49
+      digest: ""
+  exporters:
+    node-exporter:
+      enabled: false
+    kube-state-metrics:
+      enabled: true                  
+
+thanos:
+  image:
+    registry: docker.maven.incomm.com
+    tag: 0.30.2
+  existingObjstoreSecret: ecn-thanos-objstore-config
+  # global:
+  #   storageClass: azure-file
+  bucketweb:
+    enabled: true
+  compactor:
+    enabled: true
+    retentionResolutionRaw: 30d
+    retentionResolution5m: 30d
+    retentionResolution1h: 10y
+  storegateway:
+    enabled: true
+  ruler:
+    enabled: true
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+  minio:
+    enabled: true
+    image:
+      registry: docker.maven.incomm.com
+      repository: bitnami/minio
+      tag: 2023.4.28-debian-11-r0
+    defaultBuckets: "thanos"
+    persistence:
+      enabled: true
+    auth:
+      existingSecret: ecn-thanos-minio-secret
+
+grafana:
+  image:
+    registry: docker.maven.incomm.com
+    repository: bitnami/grafana
+    tag: 9.5.2-debian-11-r0
+  persistence:
+    accessModes:
+      - ReadWriteOnce
+    size: 10Gi
+  grafana:
+    updateStrategy:
+      type: Recreate
+    livenessProbe:
+      enabled: false
+    readinessProbe:
+      enabled: false
+  sidecars:
+    - name: ecn-grafana-sidecar
+      image: docker.maven.incomm.com/bitnami/grafana:9.5.2-debian-11-r0
+  config:
+    useGrafanaIniFile: true
+    grafanaIniSecret: ecn-grafana-ini-secret

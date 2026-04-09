@@ -1,0 +1,21 @@
+{{ $alertmanager_enabled:= index .Values "kube-prometheus" "alertmanager" "enabled" }}
+{{- if and (.Values.ecn_virtual_service) ($alertmanager_enabled) }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  labels:
+    app.kubernetes.io/instance: {{ .Values.ecn_alertmanager }}-gw-vs-configs
+  name: {{ .Values.ecn_alertmanager }}-vs
+  namespace: {{ .Release.Namespace }}
+spec:
+  gateways:
+    - {{ .Values.ecn_istio_gateway }}
+  hosts:
+    - {{ .Values.ecn_alertmanager }}.{{ .Values.ecn_host_domain }}
+  http:
+    - route:
+        - destination:
+            host: {{ .Values.ecn_alertmanager_svc }}.{{ .Release.Namespace }}.svc.cluster.local
+            port:
+              number: 9093
+{{- end }}

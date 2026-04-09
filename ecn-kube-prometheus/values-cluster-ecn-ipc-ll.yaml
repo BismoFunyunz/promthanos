@@ -1,0 +1,47 @@
+# main chart ----------------------------------------------------------------------------------------------------------------
+
+grafana_data_source_uid: PBFA97CFB590B2093
+
+release_namespace: &release_namespace prometheus
+prometheus_sidecar_service_name: &prometheus_sidecar_service_name ecn-prometheus-thanos
+install_domain: &installation_domain ipc1-ll.ecn.incomm.com
+alert_manager: &alert_manager thanos-alertmanager
+alert_manager_url: &alert_manager_url thanos-alertmanager.sandbox1-istio-ll.ecn.incomm.com
+
+ecn_istio_gateway : "istio-system/ipc-ll-gateway"
+ecn_host_domain: *installation_domain
+ecn_alertmanager: *alert_manager
+ecn_alertmanager_svc: *alert_manager
+
+#================================================
+
+# cluster wide sealed secrets
+ecn_grafana_admin_password: AgBSE8A0YUpuUhH/7LroyJ0MuPN3cPvqJ6mu2iKlTCLQyniam2UtE+YYB+Hyo116JC0RBHAZc6ZsD/7p9RwC4abjaN3qrLMaEIopY4Q2telT7wvlgRJ2sEaBbhdb8o0Iowf4mdjgyvBV6PoVD1tBZfeAly9tXS0+zx7XVJ/W0Kq+ZIdDU2J5JHcqyPNYpafax6KZeWxTLc7GqeUx89UTY2GrFEbcbLAg+wpPJBmJMUs190X8yhHhOSft5OkOPX8kMOg3Dle+6ZeCIbR4V23DAn7aEbRl+K/M6T7eio0rtinhZss2sUSIji/IcLwP87hlNH+Vj9hPe0iC/IVYkEXuBdhms7XHFknRNT9QhVbEureMSzjyDau13Ck79KqaG7lpNgKtX/IBlFAmNr6HMwLL6vTcjTntmkY67nIn45A6YzgpqjguViPI2aAiX3riPTNTO6KWz4LI41RIzSQ6DsYVw6HPjGjbiTiIviXkFK00k8Tq844XeQKpjhTYbjHanUvdfRk3kvOgRDrCRT3A7J3Cpm05fsIpB+WUg0S7yTQvoOQ/WhNNeLQe0kIZVzMdS78xkJ/+C51uipOJVZ5eYv97xWwPm7bhx4lPRb1SjNTmKUTioNAuP7kQhiegVWXj4voZ2l4aDAT0BkScWfxaPauBe3vkZbAe4xC/lssdRIvdQ9vZd06dB9st5S4DmsrkK14xi4I0OFCXYWQY9Ck/SDU59MOhLgXXB3X6wSUFQjpVKF2PV4SJChGiLCRV
+ecn_grafana_ini: AgCWPLfBY28uvnFBGb2MQ4b/rmzSS6uCnOjAz/8ZIat6lfRMnJ2eGf0iOXMK3YpW0Lq+b3uLMnIZFBewW7ENzcisyYZk3RvNkyxzzo0ooUMefdg3ejHoRzXEjDR2BHZ8sscgKT/WAsAcvRMbEAWM4BgGqGwf3GlFYQ3ilzhsVEgZekt0+hmxg2PRFlH3V9cXT3MOOpFK0kQii5SSJoQm6sU2KooHr467FED4pLvYsrCUrOk5c9sYnjd7YnePTE8GEiaJ1ep6Vd+zDofClKwi5AIRWYZU4L/efJoZkYwbP5BXMz7GbrdcTJuUHbN6d70sFuijvKxdLVeRWwUU1onKlmlNUWOFVEpTPclI6ALy4Uvz933ZXFyx3goKya07uEBexENFid51VdcvYxpP3ar/EVCogzVOdsO20lL80lMJ3UFBeDJauHr/5Hzv6mZ17Hr/HUpClJMePLW4f8UB0OsvxFQWxlnE/SB+sP4Dqb3WIHsm5X/MPSLZ98dTLdKfpQqtMEJQvuUIVJ+u24gbfZg4FzX8Lanm/wQ/TiIT5hDu6NXyoTB9I042h2MRZrlxHFVz6go2LhGI5ipUUefR/k2ikU/e9b6/aOeyTRa3FZ/wvC0lzbUPlWwm4GqDWG5s14R4kNvUvb4RxWDIZfeAbOfUQpHamD9pyAdGAgWyE28GcxGVFhUuNgv7p2IBN/d05BRkYin0zb8VzW58WqHYZx6MqKGdjBWV1GSK7Fthf1HFS0qbJKWhGM7yifeV5Ha6DI0gfSGecgFsSww6ZPXuMAXrWDCJ6xMTyK6tijwjQ4qkSU7D6+LHBGV66woc9zsi7/uAG/rClR0v26ibZXih7IeSPmmGUz+axhc8RUPnXumA5KaEPZ6dg9DxWx74CgribnWAVDzoBfIlQRHtmzghEy44DBPGiRE9b4K1KNozBK5QBH1+rwQn0lWdhuXTVGz4oR2pqhZ/us3b4Iv/5rDWrdIpntCw3mFudngjhJ6T+wWbVCLAhLkRYfCL4cd0I2I/0F08UHM47zrVv2Cj/3ZbKUIswfA2Jvn8ooTjOGsKFhoNvHJaoJj4uJcEcd3jKCMi8bOyM5O7oEmr674uiGoAxaXN6+Rjq+M3+jc4xwFKtspEDLkhVx1P3qXva2v6qEbhoTOPL9wTujU4xxmFLX4p9hbVM6cv6Ac5j9zBsAd5NBxN3TYYIxSi4eF+kGSulQwWB4QH7r65rIVEYwthzlFfUkAythPNh0VxgyFbpjeh1rQIR2yeoGp5pTVRQzLvG84GdWundeCMtdE2shvn95F+WwBReD5PaCH9+p03CQ97DjlfMSO4Sqr45UO53wNkJ/3xOj3H5dOFSzg06+ULvmwnpXae1vF5o6ClsM6DEYdlbmExuXfsOdEa720jm2i5usAxduSU2KPSDBA5ksN57ZkhsW7xwi6X0iIoCmeArvfjEwYTCZdelJ5wjUVsXtPNIEiYkS6RpIxytPctdFC5NaF8jUWVgx1vFnDoTCUZcS+8+Vo6jqgPJsfV28h+d/Y7gpuod1j/nIfmBIRS82+g7/X5MeZ6KZZyUpTsl7iHcOn4
+
+minio_admin_user: AgBVtcnGkVGfFyklb+0hcw718Z4JHJCD7W7dGlGgCTz0ju2ZWr/1lV2yXAn7ycdJT9PgJm/TWAzaDyoXAS2+p8D5ZYeiss0sT27kmLE48RLqRXcFQJhD7jumCm1aGeC7FvPHHuj0y/mO3HF9bZAyiZJ+sJ1ui9u5Lm1aJj6teB8iqRBRGQzOb9WUBMTRqqM2S0CNtr+8GA+5o4rysbEPH5ELVbu/+qU+0wWSWMtdImqLaVEjmr8yixBAV5GuqPillMH1Dn3R/tMLmkyIRBHxlY/6yh/mmozFpupthP/DpetANNfrJGCU1ueMUpJsZIUbud5fllXhWB6xSxqhPoFAEoHwA6KtFJYsZrMxe0wbOmIip38+d0EPoqMTiVEe89x3euTsHzTe3c2Wn5zpHkLhUAkqkKfiaiqrN5UmWQsGgWBVClqpOUGGtBJ5SIkwNovq4DfmaAawrbUvcRTx0jUGezwjH2rNEpizI308EzdvcG+Envfh2plzBnAh0G/Dt1i4h5BCkB19Dc5UcJspuNm8Hf7m0ZeBsuq5ajKd6GK2GVS0WC9dBS16aQvVIL58/vf8wjUDG3+mEuPUIOreFTd4azSMNVsDDFYD58e3p1m3SkZPlh9Bxa8pXOzvFhbpZJM9yQ32UrK8jXbUClSP+T/XkWNraw4PGtYHtxzfcZxnHE8o3CJZs3y700tCeh2BdpKXZUFzg9SvSQ==
+minio_admin_password: AgC2ZX9+8mtQcVW2nH8sqh58uiQSieWvVFL6GtaHvETHjokbTGeGr1oXDscDtErCnG0W1snxaM4f0MaeXhWdUSOGnhRe/h4o/4Olcb//jvV0r45heYo29EpuVpKZSoVdh79DY81djvDZtBAo+1SAInElq807+Mp6n/NjlqucP+FtMU3UcZkiB6pXGImz8kYl7zVyJvRDeBXMrJQeNLzO+nrR7hM7xeldQXWom5yssChD8S+n07tM67NNfyWYmd0qBUee3Wd0TRXAMqiF0b0y0YjQsF+eCijyAI60csMMR0U1bx6emk8h6PWWAWr/VnuQdII6FtUIEj7x4zJsgzNgJIlO3yMmkKZPhre3and2g73ns7JahuH+9jWb576dxzKXu9nbkOlyw89Tqjg2aezsv5mVRzbYJdnyhlObHdheeOj2tCU3pLVkZVx0V2RgrvMKKveG32DJLrdL9G+8UhKae2pyr+bYnVPbKAeivOMTT4D0sd9aKrLyeYOS5+bXzti599NsBLrnABs/ipwtHX/4/HNy2AFvzZLIqK64zJ9rMs50HidlXJWfBWjtJmYQ45CKrp9yCwSMLK9OJnwRs4/HsylCmPYOd+7vsj0ZrZMlvgUrfDo4pcepUbzkKcykv7q6hj64swHZ4GppkyQho6UfPCC53msU8V6ZoCgBHU7L1RdVQBKS3Y2BQoB6J9jzLqTt+EyQ8ta0Y2GZSsYFlgUSAQ==
+
+# NOTE: Downstream promethues ObjectStore generally looks something like this:
+#
+# type: S3
+# config:
+#   bucket: "thanos"
+#   endpoint: "thanos-minio-api.sandbox1-istio-ll.ecn.incomm.com"
+#   insecure: true
+#   signature_version2: true
+#   access_key: "admin"
+#   secret_key: "<<minio-secret key>>"
+#
+ecn_thanos_objstore_yml: AgAec4oU1E2C5YQ8THnYBwcQb+4j/zuB/ln+D8PysPJt1O5/RHzHBX6C3h3UPG10LxIYddYoszBnjHgi5DKCWL3Xq1c5Dij5P/BjdvE5f0QqpX5BxUq0p3gfC2gEuWQ5iYrnWramBUezYGEwveip43r4m3jHtJmnkoLu84KubKNhU+mkPq4i0ChdkPyK6GGCDRxKsT1XI1fUSnNt6HEjPgPC/WvtL1Dj3tmiB2K8SXdDXaiRCSxn69tp4j6uSe3R0oIK6/PtFvqVs0hYwg9fHB2y21vh72X66WKqf8krDsfdGixy5Tq4BB/lmy73H59sq1T3B14gc+RopweiRQ//N15ahnRFuTSGLht0JeBO2FgNQuiG/v56ff+TIwbHPysexMEiyrpzmApmWjeNZGauOpsZJy9wOMTsAahxyxDk8WqTb+7bZLPNDGR8ZPYJb0juoIRoKU8S5rv4MVcv5//Nfjv0b3i7f8l/RVEl0+IPQHg4dmQRxkw4AGl6/6ggxWFEsuEx+6SeWL/MHBG34UwCGVLSF4zA71RlN6jr9ZQyahydt2LRrImy9HLEsQwgEiZAWoCgYRe/tenuxx82vHYxmAbrXJ5ZUIZpPrn2YG3ql1wgYrfYl7fMiM1shCd7ypg9oI2ZWV6AArU32B9EG/4r9fokewqmk+FrHzQiyaTEGQtehTpoFCLKcZu+CQuSbxVWUKqXpYbQQykdKTGZtqiNCYIpnTCIwVoZvVHQHslkQ67Ttl+c1VUEb9OqeKSVP9l2eBs3XifdZVSwI25O2mMgMzOvEvMJTvFLC3tUpH3gcsGe4/cCILViwQaiP/yFvhmt1n2tPqaHg2pr1YmfO5oK/WkGv3XZpEtwyT//T/FteDc+8oJ63D0ibWDg1y7IX4s5bfAi3uz9Fe5+Jh9hzuiq1TUs3D4r4Esuo/ikd/05wblXyc/zjGg5IQ63+QV1+UYgxm7uOpGB
+
+# dependant charts ------------------------------------------------------------------------------------------------------------
+
+kube-prometheus:  
+  prometheus:
+    externalLabels:
+      cluster: ecn-ipc-ll
+      region: us-east2
+      env: LLE
+      owner: IPC
+ 

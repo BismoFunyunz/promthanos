@@ -1,0 +1,770 @@
+# main chart ----------------------------------------------------------------------------------------------------------------
+
+installation_type: "full"
+
+# dependant chart toggles
+
+kube_prometheus_subchart:
+  enabled: true
+thanos_subchart:
+  enabled: true
+grafana_subchart:
+  enabled: true
+
+# globals
+
+release_namespace: &release_namespace prometheus
+prometheus_sidecar_service_name: &prometheus_sidecar_service_name ecn-prometheus-thanos
+
+
+install_domain: &installation_domain sandbox1-istio-ll.ecn.incomm.com
+alert_manager: &alert_manager thanos-alertmanager
+alert_manager_url: &alert_manager_url thanos-alertmanager.sandbox1-istio-ll.ecn.incomm.com
+# ---------------------------------------------------------
+
+ecn_istio_gateway : "istio-system/sandbox1-ll-gateway"
+
+ecn_thanos_query_ui: thanos-query
+ecn_prometheus_thanos_sidecar: prometheus-thanos-sidecar
+ecn_prometheus_thanos_sidecar_service: prometheus-server-thanos
+
+ecn_host_domain: *installation_domain
+ecn_thanos_queryfrontend_svc: thanos-query-frontend
+ecn_alertmanager: *alert_manager
+ecn_alertmanager_svc: *alert_manager
+ecn_grafana: thanos-grafana
+ecn_grafana_svc: thanos-grafana
+ecn_minio: thanos-minio
+ecn_minio_svc: thanos-minio
+ecn_virtual_service: true
+
+# cluster wide sealed secrets
+ecn_grafana_admin_password: AgAevwFBgqbNiHCyVbHn5NE5csHOuZar4Zl24TGR2t2z88e8WsBF9cGFdJFku7hGub9xcjJt6x5TeGIr+IKHghGWbmtIUcIKx53XAXu8IrjphGOrh52MkJXhSQ+puDSp1fHZ8+KaMLBnKoU1Zn4jo1N6ZBx0O2AzWkLnmIiAyxY8k/UVNoJJALPhWAKRQAz7v8tzlcrkGwVDGtN1FmDVJIN6923dlo7gYJniJ3FABJZB4GIrct3zwI++dxBIjXhT0rULUn2hbldz6iqwk9cqaKAjXpwP5NX3JZ5d0myaAr/Vw+/m3FWGJpDIdSsdG21X2tz/IWHWbdqC6H5vHgY9EHNbzsrP40d0F05DVIykkvkjVhU3SE7xLoFBKlHRE+KwaGj0tVhfJ6Rvg0oeGz8ZP+LB4neaGSoLbHB9W5CjOsJxQDe5mwsNI4wevK4ZspqgZ6HNzP5Xyzd9pwfqXwbFUL3Ow9++LZI2gUqVEGDAPbDR8HJDNMD1Rv7SsW5vMRLQNhSZZNhx0hUzUQNnKibVfVlHT5ERTeU9qawA9N+X8fUR8GbuMwZT4T/jfvTgPGqKNJdWjMq13rW+IO3ioUHnZ1B2cztUc4c8sKGnu+R11Ue1L/eMZwwE/qhNAuSoVGs9Txx5jm7mscKVgeZVu2aQ2iZHDiBaVppYG318/xshjncwUIo5EmBLxjMWukPTyrwK43sQ5kAyOrLkkYh57vs+I33YGehYkUKTiFNcYIv2rdYf+xrwbHY1ryyu
+ecn_grafana_ini: AgAilrbAYYtO4remXr45/xvbv/EdY3m5H6mVCxyj64D7SNEy/jA9b0033u/VsFBbuhzgi0vrGNvan9xItO94sz63tvxBdf8AUs1DJRxaWH99QphdRyreO7AyCMARQhfD6WijmeaJBzZcF4uVcbsGN1owrSFerZtMqaPciBlLtna2slb6uCIbSrqcVCzDvG5k6QEOGrIH8Aq7Q4y0G2RWiZsSxMAeOA/ACTdQI1gzktbZna/k/sc40MRn5r+I2Kd0n++KmT0H5BNuDFDHHOGzm+zjCQYqdJcjyYdz1HMhMusoHx2Myyzey7Pr6RbBOITW0IH4MasPvvvSLQuSsZQE1nSdxMlKrUY4I9AOLXACD5HBPNguNc8uXdBg7rJ5UZnkvkUp5WVM1r0BSQ9W3yBe9+0vf81BpQ/a284uKKxMFThQp/hWYdYQxSZ272Ldi8i5WcW1agvqtdxuNax90hQRCpxKRJUYZyGp561/iFpOaWh49g2lahwq8VH+5GleAW1CpwEOgJr3qSc1/mVne7f8/DSSutdh7J+3/XSGRpZaZEft/mKFJQ23LKGssiweAE6TYhxB3QfGYG2GMrwh9qIpf4ZqYNjC1gWuMRT1yUZRohS0Jj8+9VSf9jT7A5ag7k/EDQZucawrMRX+PZPB5ri+ICRaWbanVmBgCn/yldjud0nYjTv35ldUus39OefvA4fNqStQnxhgq72oNeEZI8kVG3QPnuOTGqQ3eBKSP9gKY+L7pAqap2+/b0bz9yObRmSkeTnFZAGDTk/yF/wikJMtnNI8SdN2a0b0Z3F+E5rYAwj5SSZHjdSlUEmjV+I1YFYjCyIJTkosEHjIrHYS/LGQQ76QZA07sspiCYi+L8W52XjgtOSn7csEEXh3L7xXnKozn0UFHVvUtPy7Pu4nBkVv0ZWUHbICU9O591J7bPR4EjidB/AYR9pChq15mhBDTi+Jm86bC+62ugjrjDg5v5pOxwKRPht9rzolVeu6Bio8Cp1zycuCjlGDsBp9asSIBxKAv/oow1L0fA7hQANr87GNgob1U3OdaNI4eOoO10WmAP4Ircerb09x5suvHyoOw11leeg6hl109RwsieAaL997eGXnnjcqofPUfA8GZKz2M6+KMg2kS6Q5zb4vOCR5qo+76yNloeUEB7mzRHeECWAOuLUlteusl7r1sxG1XwXGazCDDhowCA4DB8ivlrgLqIzkHYB9rHWbzrKU8rDPok0wf21jKk1MLuOjjGfLdRwp2A+U6upkmLrTxeAxOrD6xMuIL33UnKihRrDrQqDuTuGD7CACZDenCsqnJu5InAufXXVSmsYH1DU4q+3sCtwoqdIAutjUa3+tTJGmhAm/OAO8YQPaWXFCSDM+SfxNRply3V4elFdm/r+nwwsqlYDdQwHjSmI59CNX3BpC+SqpTdMsCxT3NopIhR1MeNosk7vfP+xfvQAH0wAtLSoNWZxoMZjxUB8E0XQnQXL2f6m0EfZAmWChNBzThUX4O3sS0/wi09NxX+WciZa+RUg3O23Q5d9Mun4dz8PDLCHV76EGPjGj8VmqAS0SM64q/ulO0rgJ521oucuV7ti7Dc9y9ZNJse9Faw==
+ecn_thanos_objstore_yml: AgADq7fZee+cB1RKZpw6zw5hv4gwc8vGT+MzO05lHAj4Mi702TZdKv244zrc1fvP0d1stolisjfm8L3FDuGcwWWcFi2tlDWjFQ9EJC4WQdnwLScnF5YIrUTWfkunvzYvIIs1WhvQjFaBBbpige0pgSqqRIrWg6n/sf01/GBHxU+bW49yfZcUJHl4b8E0HYFUlst1m1Ka/1xTp+942prKXMJ5PikVJ1CkJkeY1lWhqU7ZYIoNtjVjhP5/G5275GPUQuLxdndNfuhAv35qRvJf3gu4lGbrvBaoINys91p6J6d11eSFLo33dBtNNJ+htH/lBAS1dq5GFCi/S4Qj6zs7+b4xNNlH0EkL2CIq5KF94G5Z11EUDtvRm82gwOid69LWHznx+hy6+SSD+wXlCbpw+q/ghlQb/sxU0lkh8iTU8PFmcgH3PLi4s1B4+m0YE6uKfwAZd/ymgQS+0tgN5SnOEdMiXPlYkd/4rWiGiXr+voEINkMBqVjFNg37fCjKfinM/NHaGVaW63kr+ZBE/F4eB8JEMVbltPXVqhcfmQfSyJmOkPF4LyaKLaofk8Y5MO5I6IqlDhiVs9exDdo4Wqodq5jT5y/yPDQDycu7S1KrycDYd4ObiCUbKBhCH2m9giPPLhS8MQmny/fCR1OSuFxtwaoQnErRmnoc2bagsOGA8j2jgG8u1OyYPhMVvxZXh/uH8rwAf+vId0hafQaJSFUTnRrKSWqpSq0G1nI8BEk4L8b2m1jtQZRPUxBLQ5x/MIbgtwVxWyIhYMRPBGWMQr0cOpiDkzs/OlAkUTUS9dz8pDa3x4xXhV2ED5Hv00siCwKtICLWekt/cCObNY4zJXC50e7Qej6DeqIZl+FTaE2zt+fjbeKd+9MVe5GKhUOQduGFdw5o5lYboKiiGv6qost6+mpKXYTefA==
+minio_admin_user: AgBVtcnGkVGfFyklb+0hcw718Z4JHJCD7W7dGlGgCTz0ju2ZWr/1lV2yXAn7ycdJT9PgJm/TWAzaDyoXAS2+p8D5ZYeiss0sT27kmLE48RLqRXcFQJhD7jumCm1aGeC7FvPHHuj0y/mO3HF9bZAyiZJ+sJ1ui9u5Lm1aJj6teB8iqRBRGQzOb9WUBMTRqqM2S0CNtr+8GA+5o4rysbEPH5ELVbu/+qU+0wWSWMtdImqLaVEjmr8yixBAV5GuqPillMH1Dn3R/tMLmkyIRBHxlY/6yh/mmozFpupthP/DpetANNfrJGCU1ueMUpJsZIUbud5fllXhWB6xSxqhPoFAEoHwA6KtFJYsZrMxe0wbOmIip38+d0EPoqMTiVEe89x3euTsHzTe3c2Wn5zpHkLhUAkqkKfiaiqrN5UmWQsGgWBVClqpOUGGtBJ5SIkwNovq4DfmaAawrbUvcRTx0jUGezwjH2rNEpizI308EzdvcG+Envfh2plzBnAh0G/Dt1i4h5BCkB19Dc5UcJspuNm8Hf7m0ZeBsuq5ajKd6GK2GVS0WC9dBS16aQvVIL58/vf8wjUDG3+mEuPUIOreFTd4azSMNVsDDFYD58e3p1m3SkZPlh9Bxa8pXOzvFhbpZJM9yQ32UrK8jXbUClSP+T/XkWNraw4PGtYHtxzfcZxnHE8o3CJZs3y700tCeh2BdpKXZUFzg9SvSQ==
+minio_admin_password: AgC2ZX9+8mtQcVW2nH8sqh58uiQSieWvVFL6GtaHvETHjokbTGeGr1oXDscDtErCnG0W1snxaM4f0MaeXhWdUSOGnhRe/h4o/4Olcb//jvV0r45heYo29EpuVpKZSoVdh79DY81djvDZtBAo+1SAInElq807+Mp6n/NjlqucP+FtMU3UcZkiB6pXGImz8kYl7zVyJvRDeBXMrJQeNLzO+nrR7hM7xeldQXWom5yssChD8S+n07tM67NNfyWYmd0qBUee3Wd0TRXAMqiF0b0y0YjQsF+eCijyAI60csMMR0U1bx6emk8h6PWWAWr/VnuQdII6FtUIEj7x4zJsgzNgJIlO3yMmkKZPhre3and2g73ns7JahuH+9jWb576dxzKXu9nbkOlyw89Tqjg2aezsv5mVRzbYJdnyhlObHdheeOj2tCU3pLVkZVx0V2RgrvMKKveG32DJLrdL9G+8UhKae2pyr+bYnVPbKAeivOMTT4D0sd9aKrLyeYOS5+bXzti599NsBLrnABs/ipwtHX/4/HNy2AFvzZLIqK64zJ9rMs50HidlXJWfBWjtJmYQ45CKrp9yCwSMLK9OJnwRs4/HsylCmPYOd+7vsj0ZrZMlvgUrfDo4pcepUbzkKcykv7q6hj64swHZ4GppkyQho6UfPCC53msU8V6ZoCgBHU7L1RdVQBKS3Y2BQoB6J9jzLqTt+EyQ8ta0Y2GZSsYFlgUSAQ==
+
+
+
+
+# dependant charts ------------------------------------------------------------------------------------------------------------
+
+kube-prometheus:
+  nameOverride: "prometheus"
+  fullnameOverride: "prometheus"
+  namespaceOverride: "prometheus"
+  node-exporter:
+    nameOverride: "prometheus-node-exporter"
+    fullnameOverride: "prometheus-node-exporter"  
+    namespaceOverride: "prometheus"
+    tolerations: |
+      - key: node-role.kubernetes.io/controlplane
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/etcd
+        operator: Exists
+        effect: NoExecute
+    podAnnotations:
+      metrics.dynatrace.com/port: '9100'
+      metrics.dynatrace.com/scrape: 'true'
+      metrics.dynatrace.com/http.auth: 'builtin:default'
+
+  # dependant chart over-rides
+  kube-state-metrics:
+    nameOverride: "kube-state-metrics"
+    fullnameOverride: "kube-state-metrics"
+    namespaceOverride: "prometheus"
+    podAnnotations:
+      metrics.dynatrace.com/port: '8080'
+      metrics.dynatrace.com/scrape: 'true'
+      metrics.dynatrace.com/http.auth: 'builtin:default'
+
+  prometheus:
+    persistence:
+      enabled: true
+      storageClass: "azure-file"
+      accessModes:
+        - ReadWriteOnce
+      size: 2Gi    
+    replicaCount: 1  
+    fullnameOverride: prometheus-server
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 1
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: prometheus-server
+              topologyKey: topology.kubernetes.io/zone
+              namespaces:
+                - prometheus
+    externalLabels:
+      cluster: ecn-sandbox
+      region: us-east2
+      env: LLE
+      team: ECN
+    # additionalPrometheusRules:
+    #   - name: testprometheus-recording-rules
+        # groups:
+          # - name: Recording Rules Istio Ingress Gateway
+          #   rules:
+          #     # Rate of request latency
+          #     - record: istio-ingressgateway:http_server_requests_seconds_sum:sum_rate_5m
+          #       expr: sum(rate(http_server_requests_seconds_sum{app="istio-ingressgateway",status="200"}[5m])) without (instance,kubernetes_pod_name,pod_template_hash)
+          #     # Rate of request count
+          #     - record: istio-ingressgateway:http_server_requests_seconds_count:sum_rate_5m
+          #       expr: sum(rate(http_server_requests_seconds_count{app="istio-ingressgateway",status="200"}[5m])) without (instance,kubernetes_pod_name,pod_template_hash)
+          #     # Average latency per request
+          #     - record: istio-ingressgateway:http_server_requests_seconds:mean5m
+          #       expr: |2
+          #           istio-ingressgateway:http_server_requests_seconds_sum:sum_rate_5m
+          #         /
+          #           istio-ingressgateway:http_server_requests_seconds_count:sum_rate_5m
+          #     # Long-term average value for the request latency
+          #     - record: istio-ingressgateway:http_server_requests_seconds:avg_ot_1w
+          #       expr: avg_over_time((istio-ingressgateway:http_server_requests_seconds:mean5m > 0)[1w:])
+          #     # Long-term standard deviation for the request latency
+          #     - record: istio-ingressgateway:http_server_requests_seconds:stddev_ot_1w
+          #       expr: stddev_over_time((istio-ingressgateway:http_server_requests_seconds:mean5m > 0)[1w:])
+          #     # Long-term average for request count
+          #     - record: istio-ingressgateway:http_server_requests_seconds_count:avg_ot_1w
+          #       expr: avg_over_time(istio-ingressgateway:http_server_requests_seconds_count:sum_rate_5m[1w])
+          #     # Long-term standard deviation for request count
+          #     - record: istio-ingressgateway:http_server_requests_seconds_count:stddev_ot_1w
+          #       expr: stddev_over_time(istio-ingressgateway:http_server_requests_seconds_count:sum_rate_5m[1w])
+          #     - record: kubernetes_namespace_le:http_server_requests_seconds_bucket:sum_rate5m
+          #       expr: sum by (kubernetes_namespace, le) (rate(http_server_requests_seconds_bucket{app="istio-ingressgateway", uri!="/healthz/ready"}[5m]))
+          #       labels:
+          #         app: istio-ingressgateway
+          #     - record: kubernetes_namespace_uri:http_server_requests_seconds_sum:sum_rate1m
+          #       expr: sum by (kubernetes_namespace, uri) (rate(http_server_requests_seconds_sum{app="istio-ingressgateway", status="200", uri!="/healthz/ready"}[1m]))
+          #       labels:
+          #         app: istio-ingressgateway
+          #         status: "200"
+          #     - record: kubernetes_namespace_uri:http_server_requests_seconds_count:sum_rate5m
+          #       expr: sum by(kubernetes_namespace, uri) (rate(http_server_requests_seconds_count{app="istio-ingressgateway", uri!="/healthz/ready"}[5m]))
+          #       labels:
+          #         app: istio-ingressgateway
+          #     - record: kubernetes_namespace_uri_status:http_server_requests_seconds_count:sum_rate1m
+          #       expr: sum by(kubernetes_namespace, uri, status) (rate(http_server_requests_seconds_count{app="istio-ingressgateway", uri!="/healthz/ready"}[1m]))
+          #       labels:
+          #         app: istio-ingressgateway
+
+      # - name: testprometheus-alerts
+      #   groups:
+      #     - name: node_alerts
+      #       rules:
+      #         - alert: InstanceDown
+      #           expr:  up == 0
+      #           for:   2m
+      #           labels:
+      #             severity: warning
+      #           annotations:
+      #             summary: node unreachable
+      #         - alert: Too few istiod pods
+      #           expr:
+      #             sum without(instance, kubernetes_pod_name, pod_template_hash, run, vpa)
+      #               (up{app="istiod"}) < 2
+      #           for:   15m
+      #           labels:
+      #             severity: warning
+      #           annotations:
+      #             description: |
+      #               There should be 2 istiod pods, only {{ $value  }} are alive.
+      #         - alert: Slow Istio Gateway Performance
+      #           expr:  histogram_quantile(0.90, sum(rate(http_server_requests_seconds_bucket{app="istio-ingressgateway", uri!="/healthz/ready"}[5m])) by (le)) * 1000 > 1500
+      #           for:   15m
+      #           labels:
+      #             severity: critical
+      #           annotations:
+      #             summary: Slow Istio Gateway Performance
+      #             wiki: https://incomm-payments.atlassian.net/wiki/spaces/ECN/pages/60559425538
+      #             ##dashboard: https:// <some dash board> ?orgId=1&refresh=5m&var-source=Prometheus-Dev&var-env=dev
+      #             description: |
+      #               Slow istio gw processing,{{ $value }} 90th percentile over 1500ms.
+
+    additionalScrapeConfigs:
+      enabled: true
+      type: internal
+      internal:
+        jobList:      
+        - job_name: prometheus
+          static_configs:
+            - targets:
+              - localhost:9090
+
+        # A scrape configuration for running Prometheus on a Kubernetes cluster.
+        # This uses separate scrape configs for cluster components (i.e. API server, node)
+        # and services to allow each to use different authentication configs.
+        #
+        # Kubernetes labels will be added as Prometheus labels on metrics via the
+        # `labelmap` relabeling action.
+
+        # Scrape config for API servers.
+        #
+        # Kubernetes exposes API servers as endpoints to the default/kubernetes
+        # service so this uses `endpoints` role and uses relabelling to only keep
+        # the endpoints associated with the default/kubernetes service using the
+        # default named port `https`. This works for single API server deployments as
+        # well as HA API server deployments.
+        - job_name: 'kubernetes-apiservers'
+
+          kubernetes_sd_configs:
+            - role: endpoints
+
+          # Default to scraping over https. If required, just disable this or change to
+          # `http`.
+          scheme: https
+
+          # This TLS & bearer token file config is used to connect to the actual scrape
+          # endpoints for cluster components. This is separate to discovery auth
+          # configuration because discovery & scraping are two separate concerns in
+          # Prometheus. The discovery auth config is automatic if Prometheus runs inside
+          # the cluster. Otherwise, more config options have to be provided within the
+          # <kubernetes_sd_config>.
+          tls_config:
+            ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            # If your node certificates are self-signed or use a different CA to the
+            # master CA, then disable certificate verification below. Note that
+            # certificate verification is an integral part of a secure infrastructure
+            # so this should only be disabled in a controlled environment. You can
+            # disable certificate verification by uncommenting the line below.
+            #
+            insecure_skip_verify: true
+          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+
+          # Keep only the default/kubernetes service endpoints for the https port. This
+          # will add targets for each API server which Kubernetes adds an endpoint to
+          # the default/kubernetes service.
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_service_name, __meta_kubernetes_endpoint_port_name]
+              action: keep
+              regex: default;kubernetes;https
+
+        - job_name: 'kubernetes-nodes'
+
+          # Default to scraping over https. If required, just disable this or change to
+          # `http`.
+          scheme: https
+
+          # This TLS & bearer token file config is used to connect to the actual scrape
+          # endpoints for cluster components. This is separate to discovery auth
+          # configuration because discovery & scraping are two separate concerns in
+          # Prometheus. The discovery auth config is automatic if Prometheus runs inside
+          # the cluster. Otherwise, more config options have to be provided within the
+          # <kubernetes_sd_config>.
+          tls_config:
+            ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            # If your node certificates are self-signed or use a different CA to the
+            # master CA, then disable certificate verification below. Note that
+            # certificate verification is an integral part of a secure infrastructure
+            # so this should only be disabled in a controlled environment. You can
+            # disable certificate verification by uncommenting the line below.
+            #
+            insecure_skip_verify: true
+          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+
+          kubernetes_sd_configs:
+            - role: node
+
+          relabel_configs:
+            - action: labelmap
+              regex: __meta_kubernetes_node_label_(.+)
+            - target_label: __address__
+              replacement: kubernetes.default.svc:443
+            - source_labels: [__meta_kubernetes_node_name]
+              regex: (.+)
+              target_label: __metrics_path__
+              replacement: /api/v1/nodes/$1/proxy/metrics
+
+
+        - job_name: 'kubernetes-nodes-cadvisor'
+
+          # Default to scraping over https. If required, just disable this or change to
+          # `http`.
+          scheme: https
+
+          # This TLS & bearer token file config is used to connect to the actual scrape
+          # endpoints for cluster components. This is separate to discovery auth
+          # configuration because discovery & scraping are two separate concerns in
+          # Prometheus. The discovery auth config is automatic if Prometheus runs inside
+          # the cluster. Otherwise, more config options have to be provided within the
+          # <kubernetes_sd_config>.
+          tls_config:
+            ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            # If your node certificates are self-signed or use a different CA to the
+            # master CA, then disable certificate verification below. Note that
+            # certificate verification is an integral part of a secure infrastructure
+            # so this should only be disabled in a controlled environment. You can
+            # disable certificate verification by uncommenting the line below.
+            #
+            insecure_skip_verify: true
+          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+
+          kubernetes_sd_configs:
+            - role: node
+
+          # This configuration will work only on kubelet 1.7.3+
+          # As the scrape endpoints for cAdvisor have changed
+          # if you are using older version you need to change the replacement to
+          # replacement: /api/v1/nodes/$1:4194/proxy/metrics
+          # more info here https://github.com/coreos/prometheus-operator/issues/633
+          relabel_configs:
+            - action: labelmap
+              regex: __meta_kubernetes_node_label_(.+)
+            - target_label: __address__
+              replacement: kubernetes.default.svc:443
+            - source_labels: [__meta_kubernetes_node_name]
+              regex: (.+)
+              target_label: __metrics_path__
+              replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+
+          # Metric relabel configs to apply to samples before ingestion.
+          # [Metric Relabeling](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs)
+          # metric_relabel_configs:
+          # - action: labeldrop
+          #   regex: (kubernetes_io_hostname|failure_domain_beta_kubernetes_io_region|beta_kubernetes_io_os|beta_kubernetes_io_arch|beta_kubernetes_io_instance_type|failure_domain_beta_kubernetes_io_zone)
+
+        # Scrape config for service endpoints.
+        #
+        # The relabeling allows the actual service scrape endpoint to be configured
+        # via the following annotations:
+        #
+        # * `prometheus.io/scrape`: Only scrape services that have a value of
+        # `true`, except if `prometheus.io/scrape-slow` is set to `true` as well.
+        # * `prometheus.io/scheme`: If the metrics endpoint is secured then you will need
+        # to set this to `https` & most likely set the `tls_config` of the scrape config.
+        # * `prometheus.io/path`: If the metrics path is not `/metrics` override this.
+        # * `prometheus.io/port`: If the metrics are exposed on a different port to the
+        # service then set this appropriately.
+        # * `prometheus.io/param_<parameter>`: If the metrics endpoint uses parameters
+        # then you can set any parameter
+        - job_name: 'kubernetes-service-endpoints'
+          honor_labels: true
+
+          kubernetes_sd_configs:
+            - role: endpoints
+
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scrape]
+              action: keep
+              regex: true
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scrape_slow]
+              action: drop
+              regex: true
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scheme]
+              action: replace
+              target_label: __scheme__
+              regex: (https?)
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_path]
+              action: replace
+              target_label: __metrics_path__
+              regex: (.+)
+            - source_labels: [__address__, __meta_kubernetes_service_annotation_prometheus_io_port]
+              action: replace
+              target_label: __address__
+              regex: (.+?)(?::\d+)?;(\d+)
+              replacement: $1:$2
+            - action: labelmap
+              regex: __meta_kubernetes_service_annotation_prometheus_io_param_(.+)
+              replacement: __param_$1
+            - action: labelmap
+              regex: __meta_kubernetes_service_label_(.+)
+            - source_labels: [__meta_kubernetes_namespace]
+              action: replace
+              target_label: namespace
+            - source_labels: [__meta_kubernetes_service_name]
+              action: replace
+              target_label: service
+            - source_labels: [__meta_kubernetes_pod_node_name]
+              action: replace
+              target_label: node
+
+        # Scrape config for slow service endpoints; same as above, but with a larger
+        # timeout and a larger interval
+        #
+        # The relabeling allows the actual service scrape endpoint to be configured
+        # via the following annotations:
+        #
+        # * `prometheus.io/scrape-slow`: Only scrape services that have a value of `true`
+        # * `prometheus.io/scheme`: If the metrics endpoint is secured then you will need
+        # to set this to `https` & most likely set the `tls_config` of the scrape config.
+        # * `prometheus.io/path`: If the metrics path is not `/metrics` override this.
+        # * `prometheus.io/port`: If the metrics are exposed on a different port to the
+        # service then set this appropriately.
+        # * `prometheus.io/param_<parameter>`: If the metrics endpoint uses parameters
+        # then you can set any parameter
+        - job_name: 'kubernetes-service-endpoints-slow'
+          honor_labels: true
+
+          scrape_interval: 5m
+          scrape_timeout: 30s
+
+          kubernetes_sd_configs:
+            - role: endpoints
+
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scrape_slow]
+              action: keep
+              regex: true
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scheme]
+              action: replace
+              target_label: __scheme__
+              regex: (https?)
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_path]
+              action: replace
+              target_label: __metrics_path__
+              regex: (.+)
+            - source_labels: [__address__, __meta_kubernetes_service_annotation_prometheus_io_port]
+              action: replace
+              target_label: __address__
+              regex: (.+?)(?::\d+)?;(\d+)
+              replacement: $1:$2
+            - action: labelmap
+              regex: __meta_kubernetes_service_annotation_prometheus_io_param_(.+)
+              replacement: __param_$1
+            - action: labelmap
+              regex: __meta_kubernetes_service_label_(.+)
+            - source_labels: [__meta_kubernetes_namespace]
+              action: replace
+              target_label: namespace
+            - source_labels: [__meta_kubernetes_service_name]
+              action: replace
+              target_label: service
+            - source_labels: [__meta_kubernetes_pod_node_name]
+              action: replace
+              target_label: node
+
+        - job_name: 'prometheus-pushgateway'
+          honor_labels: true
+
+          kubernetes_sd_configs:
+            - role: service
+
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_probe]
+              action: keep
+              regex: pushgateway
+
+        # Example scrape config for probing services via the Blackbox Exporter.
+        #
+        # The relabeling allows the actual service scrape endpoint to be configured
+        # via the following annotations:
+        #
+        # * `prometheus.io/probe`: Only probe services that have a value of `true`
+        - job_name: 'kubernetes-services'
+          honor_labels: true
+
+          metrics_path: /probe
+          params:
+            module: [http_2xx]
+
+          kubernetes_sd_configs:
+            - role: service
+
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_probe]
+              action: keep
+              regex: true
+            - source_labels: [__address__]
+              target_label: __param_target
+            - target_label: __address__
+              replacement: blackbox
+            - source_labels: [__param_target]
+              target_label: instance
+            - action: labelmap
+              regex: __meta_kubernetes_service_label_(.+)
+            - source_labels: [__meta_kubernetes_namespace]
+              target_label: namespace
+            - source_labels: [__meta_kubernetes_service_name]
+              target_label: service
+
+        # Example scrape config for pods
+        #
+        # The relabeling allows the actual pod scrape endpoint to be configured via the
+        # following annotations:
+        #
+        # * `prometheus.io/scrape`: Only scrape pods that have a value of `true`,
+        # except if `prometheus.io/scrape-slow` is set to `true` as well.
+        # * `prometheus.io/scheme`: If the metrics endpoint is secured then you will need
+        # to set this to `https` & most likely set the `tls_config` of the scrape config.
+        # * `prometheus.io/path`: If the metrics path is not `/metrics` override this.
+        # * `prometheus.io/port`: Scrape the pod on the indicated port instead of the default of `9102`.
+        - job_name: 'kubernetes-pods'
+          honor_labels: true
+
+          kubernetes_sd_configs:
+            - role: pod
+
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+              action: keep
+              regex: true
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape_slow]
+              action: drop
+              regex: true
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scheme]
+              action: replace
+              regex: (https?)
+              target_label: __scheme__
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+              action: replace
+              target_label: __metrics_path__
+              regex: (.+)
+            - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+              action: replace
+              regex: (.+?)(?::\d+)?;(\d+)
+              replacement: $1:$2
+              target_label: __address__
+            - action: labelmap
+              regex: __meta_kubernetes_pod_annotation_prometheus_io_param_(.+)
+              replacement: __param_$1
+            - action: labelmap
+              regex: __meta_kubernetes_pod_label_(.+)
+            - source_labels: [__meta_kubernetes_namespace]
+              action: replace
+              target_label: namespace
+            - source_labels: [__meta_kubernetes_pod_name]
+              action: replace
+              target_label: pod
+            - source_labels: [__meta_kubernetes_pod_phase]
+              regex: Pending|Succeeded|Failed|Completed
+              action: drop
+
+        # Example Scrape config for pods which should be scraped slower. An useful example
+        # would be stackriver-exporter which queries an API on every scrape of the pod
+        #
+        # The relabeling allows the actual pod scrape endpoint to be configured via the
+        # following annotations:
+        #
+        # * `prometheus.io/scrape-slow`: Only scrape pods that have a value of `true`
+        # * `prometheus.io/scheme`: If the metrics endpoint is secured then you will need
+        # to set this to `https` & most likely set the `tls_config` of the scrape config.
+        # * `prometheus.io/path`: If the metrics path is not `/metrics` override this.
+        # * `prometheus.io/port`: Scrape the pod on the indicated port instead of the default of `9102`.
+        - job_name: 'kubernetes-pods-slow'
+          honor_labels: true
+
+          scrape_interval: 5m
+          scrape_timeout: 30s
+
+          kubernetes_sd_configs:
+            - role: pod
+
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape_slow]
+              action: keep
+              regex: true
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scheme]
+              action: replace
+              regex: (https?)
+              target_label: __scheme__
+            - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+              action: replace
+              target_label: __metrics_path__
+              regex: (.+)
+            - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+              action: replace
+              regex: (.+?)(?::\d+)?;(\d+)
+              replacement: $1:$2
+              target_label: __address__
+            - action: labelmap
+              regex: __meta_kubernetes_pod_annotation_prometheus_io_param_(.+)
+              replacement: __param_$1
+            - action: labelmap
+              regex: __meta_kubernetes_pod_label_(.+)
+            - source_labels: [__meta_kubernetes_namespace]
+              action: replace
+              target_label: namespace
+            - source_labels: [__meta_kubernetes_pod_name]
+              action: replace
+              target_label: pod
+            - source_labels: [__meta_kubernetes_pod_phase]
+              regex: Pending|Succeeded|Failed|Completed
+              action: drop
+
+ 
+  blackboxExporter:
+    enabled: true
+
+  alertmanager:
+    ## If false, alertmanager will not be installed
+    ##
+    enabled: true
+    #
+    # Default values for alertmanager.
+    # This is a YAML-formatted file.
+    # Declare variables to be passed into your templates.
+    replicaCount: 1
+    #
+    # image:
+    #   repository: docker.maven.incomm.com/prometheus/alertmanager
+    #
+    fullnameOverride: "prometheus-alert-manager"
+    #
+    ingress:
+      enabled: false
+    #
+    ## Pod anti-affinity can prevent the scheduler from placing Alertmanager replicas on the same node.
+    ## The default value "soft" means that the scheduler should *prefer* to not schedule two replica pods onto the same node but no guarantee is provided.
+    ## The value "hard" means that the scheduler is *required* to not schedule two replica pods onto the same node.
+    ## The value "" will disable pod anti-affinity so that no anti-affinity rules will be configured.
+    ##
+    podAntiAffinity: "soft"
+    #
+    persistence:
+      enabled: true
+      storageClass: "azure-file"
+      accessModes:
+        - ReadWriteOnce
+      size: 2Gi
+    #
+    config:
+      global:
+        smtp_smarthost: '10.41.253.221:25'
+        smtp_from: 'ECN-Prometheus-Alerts-noreply@incomm.com'
+        smtp_require_tls: false
+      templates:
+        - '/etc/alertmanager/*.tmpl'
+      receivers:
+      - name: 'default-receiver'
+        email_configs:
+          - to: 'mkaiser@incomm.com'
+          - to: 'gcollins@incomm.com'
+          - to: 'jryan@incomm.com'
+          - to: 'bgallagher@InComm.com'
+        # trying to standardize on:
+        #    severity = critical, error, warning or info      
+      - name: 'ecn-oncall-opsgenie'
+        opsgenie_configs:
+          - responders:
+              - name: 'Enterprise Containerization_schedule'
+                type: 'schedule'
+            api_key: 9cc0b690-98a9-4794-a119-f5df77eec775 
+            priority: '{{ range .Alerts }}{{ if eq .Labels.severity "critical" }}P1{{ else if eq .Labels.severity "error" }}P2{{ else if eq .Labels.severity "warning" }}P3{{ else }}P5{{ end }}{{ end }}'
+      route:
+        receiver: default-receiver
+        group_by: ['alertname', 'priority']
+        group_wait: 30s
+        group_interval: 5m
+        repeat_interval: 1h
+        # All alerts that do not match the following child routes
+        # will remain at the root node and be dispatched to 'default-receiver'.
+        # trying to standardize on:
+        #    severity = critical, error, warning or info
+        routes:
+          - match:
+              env: PROD
+              severity: critical
+            receiver: ecn-oncall-opsgenie
+          - match:
+              env: PROD
+              severity: error
+            receiver: ecn-oncall-opsgenie
+          - match:
+              env: UAT
+              severity: critical
+            receiver: ecn-oncall-opsgenie    
+
+thanos:
+  nameOverride: "thanos"
+  fullnameOverride: "thanos"
+  compactor:
+    persistence:
+      storageClass: "azure-file"
+    retentionResolutionRaw: 30d
+    retentionResolution5m: 30d
+    retentionResolution1h: 180d      
+  bucketweb:
+    persistence:
+      storageClass: "azure-file"
+  storegateway:
+    persistence:
+      storageClass: "azure-file"
+  ruler:
+    enabled: false
+    persistence:
+      storageClass: "azure-file"
+  metrics:
+    persistence:
+      storageClass: "azure-file"    
+  query:
+    persistence:
+      storageClass: "azure-file"
+    grpc:
+      server:
+        tls:
+          enabled: false
+      client:
+        tls:
+          enabled: false          
+    dnsDiscovery:
+      enabled: false
+      sidecarsService: *prometheus_sidecar_service_name
+      sidecarsNamespace: *release_namespace
+    ## NOTE: list all external Prometheus Thanos sidecar Istio Virtual Service (VS) Host Name here!!!!   
+    ## Query needs them as end points for its queries of RECENT data from external Thanos sidecars!!!!
+    ## Query will use the Thanos Storage Gateway for queries of OLDER data
+    stores: 
+       - prometheus-thanos-sidecar.ipc1-ll.ecn.incomm.com:80
+       - prometheus-server-thanos.prometheus.svc.cluster.local:10901
+       - thanos-storegateway.prometheus.svc.cluster.local:10901
+        
+  minio:
+    persistence:
+      size: 5Gi
+      storageClass: "azure-disk"
+
+  # ruler:
+  #   alertmanagersConfig:
+  #     alertmanagers:
+  #       - http_config:
+  #           tls_config:
+  #             insecure_skip_verify: true
+  #         static_configs:
+  #           - *alert_manager_url
+  #         scheme: https
+  #         timeout: 10s
+  #   config:
+  #     groups:
+  #       - name: "metamonitoring"
+  #         rules:
+  #           - alert: "PrometheusDown"
+  #             expr: absent(up{prometheus="prometheus-server"})
+
+grafana:
+  global:
+    storageClass: azure-disk
+  admin:
+    existingSecret: ecn-grafana-secret
+  persistence:
+    enabled: true
+    storageClass: ""
+    annotations: {}
+    existingClaim: ""
+  datasources:
+    secretDefinition:
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          url: http://prometheus-server:9090
+          access: proxy
+          isDefault: true  
+  dashboardsProvider:
+    enabled: true
+  dashboardsConfigMaps:
+    - configMapName: node-exporter-grafana-dashboard
+      fileName: node-exporter-dashboard.json
+    - configMapName: kubernetes-monitoring-grafana-dashboard
+      fileName: kubernetes-monitoring-dashboard.json
+    - configMapName: haproxy-grafana-dashboard
+      fileName: haproxy-dashboard.json
+    - configMapName: ssl-certificate-grafana-dashboard
+      fileName: ssl-certificate-dashboard.json
+    # - configMapName: istio-control-plane-grafana-dashboard
+    #   fileName: istio-control-plane-dashboard.json
+
+      

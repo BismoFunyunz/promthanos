@@ -1,0 +1,21 @@
+{{ $thanos_sidecar_create:= index .Values "kube-prometheus" "prometheus" "thanos" "create" }}
+{{- if and (.Values.ecn_virtual_service) ($thanos_sidecar_create) }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  labels:
+    app.kubernetes.io/instance: {{ .Values.ecn_prometheus_thanos_sidecar }}-gw-vs-configs
+  name: {{ .Values.ecn_prometheus_thanos_sidecar }}-vs
+  namespace: {{ .Release.Namespace }}
+spec:
+  gateways:
+    - {{ .Values.ecn_istio_gateway }}
+  hosts:
+    - {{ .Values.ecn_prometheus_thanos_sidecar }}.{{ .Values.ecn_host_domain }}
+  http:
+    - route:
+        - destination:
+            host: {{ .Values.ecn_prometheus_thanos_sidecar_service }}.{{ .Release.Namespace }}.svc.cluster.local
+            port:
+              number: 10901
+{{- end }}

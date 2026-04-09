@@ -1,0 +1,93 @@
+# main chart tweaks ----------------------------------------------------------------------------------------------------------
+
+installation_type: "prometheus"
+
+# dependant charts ------------------------------------------------------------------------------------------------------------
+
+# dependant chart toggles
+
+kube_prometheus_subchart:
+  enabled: true
+thanos_subchart:
+  enabled: false
+grafana_subchart:
+  enabled: true
+
+# dependant chart tweaks ============================================
+
+kube-prometheus:
+  operator:
+    enabled: true
+  prometheus:
+    enabled: true
+    thanos:
+      create: true
+  alertmanager:
+    enabled: false
+  exporters:
+    node-exporter:
+      enabled: true
+    kube-state-metrics:
+      enabled: true
+  kubelet:
+    enabled: false
+  blackboxExporter:
+    enabled: false
+  kubeApiServer:
+    enabled: false
+  kubeControllerManager:
+    enabled: false
+  kubeScheduler:
+    enabled: false
+  coreDns:
+    enabled: true
+  kubeProxy:
+    enabled: false
+
+
+# From Thanos, we kinda just want minio to assist in setup of the sidecars' objstore.config
+thanos: 
+  minio:
+    ## @param minio.enabled Enable/disable MinIO&reg; chart installation
+    ## to be used as an objstore for Thanos
+    ##
+    enabled: false
+    ## MinIO&reg; authentication parameters
+    ##
+    auth:
+      rootUser: admin
+      rootPassword: ""
+    defaultBuckets: 'thanos'
+  https:
+    enabled: false
+  query:
+    enabled: false
+  queryFrontend:
+    enabled: false
+  bucketweb:
+    enabled: false
+  compactor:
+    enabled: false
+  storegateway:
+    enabled: false
+  ruler:
+    enabled: false
+  receive:
+    enabled: false
+  receiveDistributor:
+    enabled: false
+  networkPolicy:
+    enabled: false
+    
+# This config is desired here, but should be picked up frpom values-ecn-base.yaml 
+#   
+# grafana:
+#   datasources:
+#     secretDefinition:
+#       apiVersion: 1
+#       datasources:
+#         - name: Prometheus
+#           type: prometheus
+#           url: http://prometheus-server:9090
+#           access: proxy
+#           isDefault: true  

@@ -1,0 +1,25 @@
+grafana_subchart:
+  enabled: false
+
+# dependant charts ------------------------------------------------------------------------------------------------------------
+
+kube-prometheus:
+  prometheus:
+    persistence:
+      enabled: false
+    #  --- example of what peristence would look like -----
+    #   enabled: true
+    #   storageClass: "azure-file"
+    #   accessModes:
+    #     - ReadWriteOnce
+    #   size: 2Gi          
+  alertmanager:
+    enabled: true
+    persistence:
+      enabled: false
+      #  --- example of what peristence would look like -----
+      # enabled: true
+      # storageClass: "azure-file"
+      # accessModes:
+      #   - ReadWriteOnce
+      # size: 2Gi      
